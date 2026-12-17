@@ -34,7 +34,8 @@ window.REKINDLE = {
       title: "Samrat (Sam) Chatterjee wins the 2026 SRA Outstanding Risk Analysis Practitioner Award",
       text: "The Society for Risk Analysis recognized Samrat (Sam) Chatterjee, REKINDLE co-principal investigator and chief data scientist and team leader at Pacific Northwest National Laboratory, for his work in risk analysis practice.",
       source: "Pacific Northwest National Laboratory",
-      url: "https://www.pnnl.gov/news-media/chatterjee-wins-outstanding-risk-analysis-practitioner-award"
+      url: "https://www.pnnl.gov/news-media/chatterjee-wins-outstanding-risk-analysis-practitioner-award",
+      photo: "event-sra2026-chatterjee-award.jpg"
     },
     {
       date: "2026-09-14", type: "Grant",
@@ -62,6 +63,12 @@ window.REKINDLE = {
   /* Publications and other outputs that mention REKINDLE.
      kind is one of: paper, talk (conference papers and presentations), other  */
   outputs: [
+    { kind: "talk", year: 2026, title: "Beyond the Burn Scar: AI-powered Models to Build Resilience Against Wildfire and the Cascading Post-Fire Hazards",
+      authors: "Presented by Sayanti Mukherjee and Samrat Chatterjee on December 8, 2026", venue: "SRA 2026 Annual Meeting, Atlanta, Georgia" },
+    { kind: "talk", year: 2026, title: "Beyond Infrastructure Resilience Metrics: Exposing the Cascade from Wildfire-Induced Outages to Household Capability Loss and Structural Inequity in Southwestern U.S. Communities",
+      authors: "Presented by Sayanti Mukherjee on December 8, 2026", venue: "SRA 2026 Annual Meeting, Atlanta, Georgia" },
+    { kind: "talk", year: 2026, title: "From Fire Spread to Failure: AI-Based Modeling of Wildfire-Induced Cascading Disruptions in Power and Communication Systems Affecting Communities",
+      authors: "Presented by Poulomee Roy and Sayanti Mukherjee on December 9, 2026", venue: "SRA 2026 Annual Meeting, Atlanta, Georgia" },
     /* Example (delete the comment marks to use):
     { kind: "paper", year: 2027, title: "Paper title",
       authors: "A. Author, B. Author", venue: "Journal or conference",
@@ -74,8 +81,13 @@ window.REKINDLE = {
   events: [
     { date: "2026-12-06", title: "SRA 2026 Annual Meeting",
       place: "Atlanta, Georgia",
-      text: "REKINDLE team members from the University at Buffalo and Pacific Northwest National Laboratory attended the Society for Risk Analysis Annual Meeting, held December 6 to 10, 2026. Samrat (Sam) Chatterjee received the 2026 SRA Outstanding Risk Analysis Practitioner Award at the meeting.",
-      photos: ["event-sra2026-team-banner.jpg", "event-sra2026-chatterjee-award.jpg", "event-sra2026-mukherjee-chatterjee.jpg"] }
+      text: "REKINDLE team members from the University at Buffalo and Pacific Northwest National Laboratory attended the Society for Risk Analysis Annual Meeting, held December 6 to 10, 2026.",
+      talks: [
+        { title: "Beyond the Burn Scar: AI-powered Models to Build Resilience Against Wildfire and the Cascading Post-Fire Hazards", presenter: "Sayanti Mukherjee and Samrat Chatterjee, December 8" },
+        { title: "Beyond Infrastructure Resilience Metrics: Exposing the Cascade from Wildfire-Induced Outages to Household Capability Loss and Structural Inequity in Southwestern U.S. Communities", presenter: "Sayanti Mukherjee, December 8" },
+        { title: "From Fire Spread to Failure: AI-Based Modeling of Wildfire-Induced Cascading Disruptions in Power and Communication Systems Affecting Communities", presenter: "Poulomee Roy and Sayanti Mukherjee, December 9" }
+      ],
+      photos: ["event-sra2026-team-banner.jpg", "event-sra2026-mukherjee-chatterjee.jpg"] }
   ],
 
   /* Students. Photos go in the site folder; set photo to the file name. */

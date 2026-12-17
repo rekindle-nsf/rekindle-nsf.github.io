@@ -54,16 +54,17 @@
   }
 
   /* news list (home shows 3, news page shows all with filters) */
-  function newsItem(n) {
+  function newsItem(n, withPhoto) {
     return '<li data-type="' + esc(n.type) + '"><div><time>' + fmt(n.date) + '</time><span class="kind">' + esc(n.type) + '</span></div><div><h3>' + esc(n.title) + '</h3><p>' + esc(n.text) + '</p>' +
+      (withPhoto && n.photo ? '<div class="event-photos"><img src="' + esc(n.photo) + '" alt="' + esc(n.title) + '" loading="lazy"></div>' : '') +
       (n.url ? '<a href="' + esc(n.url) + '">' + esc(n.source || "Read more") + ' &rsaquo;</a>' : '') + '</div></li>';
   }
   var sorted = (D.news || []).map(function (n, i) { n._i = i; return n; }).sort(function (a, b) { return a.date === b.date ? a._i - b._i : (a.date < b.date ? 1 : -1); });
   var latest = document.getElementById("news-latest");
-  if (latest) latest.innerHTML = sorted.slice(0, 3).map(newsItem).join("");
+  if (latest) latest.innerHTML = sorted.slice(0, 3).map(function (n) { return newsItem(n, false); }).join("");
   var all = document.getElementById("news-all");
   if (all) {
-    all.innerHTML = sorted.map(newsItem).join("");
+    all.innerHTML = sorted.map(function (n) { return newsItem(n, true); }).join("");
     var fb = document.getElementById("news-filters");
     if (fb) {
       var types = ["All"]; sorted.forEach(function (n) { if (types.indexOf(n.type) < 0) types.push(n.type); });
@@ -83,7 +84,7 @@
     var el = document.getElementById(s[1]); if (!el) return;
     var items = (D.outputs || []).filter(function (o) { return o.kind === s[0]; }).sort(function (a, b) { return b.year - a.year; });
     el.innerHTML = items.length ? items.map(function (o) {
-      return '<li><div><time>' + esc(o.year) + '</time></div><div><h3>' + esc(o.title) + '</h3><p>' + esc(o.authors || "") + (o.venue ? '. <em>' + esc(o.venue) + '</em>' : '') + '</p>' +
+      return '<li><div><time>' + esc(o.year) + '</time></div><div><h3>' + esc(o.title) + '</h3><p>' + esc(o.authors || "") + (o.venue ? '. <em>' + esc(o.venue) + '</em>' : '') + '</p>' + (o.summary ? '<p>' + esc(o.summary) + '</p>' : '') +
         (o.url ? '<a href="' + esc(o.url) + '">Open &rsaquo;</a>' : '') + '</div></li>';
     }).join("") : '<li style="display:block;border:0;padding:0"><div class="empty">' + s[2] + '</div></li>';
   });
@@ -94,7 +95,7 @@
     var es = (D.events || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
     ev.innerHTML = es.length ? es.map(function (e) {
       return '<li><div><time>' + fmt(e.date) + '</time>' + (e.place ? '<span class="kind">' + esc(e.place) + '</span>' : '') + '</div><div><h3>' + esc(e.title) + '</h3><p>' + esc(e.text || "") + '</p>' +
-        ((e.talks || []).length ? '<p><b>Talks that acknowledged REKINDLE</b></p><ul class="event-talks">' + e.talks.map(function (t) { return '<li>' + esc(t.title) + (t.presenter ? ' (' + esc(t.presenter) + ')' : '') + '</li>'; }).join("") + '</ul>' : '') +
+        ((e.talks || []).length ? '<p><b>Wildfire talks by REKINDLE team members</b></p><ul class="event-talks">' + e.talks.map(function (t) { return '<li>' + esc(t.title) + (t.presenter ? ' (' + esc(t.presenter) + ')' : '') + '</li>'; }).join("") + '</ul>' : '') +
         ((e.photos || []).length ? '<div class="event-photos">' + e.photos.map(function (ph) { return '<img src="' + esc(ph) + '" alt="' + esc(e.title) + '" loading="lazy">'; }).join("") + '</div>' : '') +
         (e.url ? '<a href="' + esc(e.url) + '">More &rsaquo;</a>' : '') + '</div></li>';
     }).join("") : '<li style="display:block;border:0;padding:0"><div class="empty">Events will be listed here.</div></li>';
