@@ -1,9 +1,10 @@
 (function () {
   var D = window.REKINDLE || {};
-  var pages = [["index.html", "Home"], ["project.html", "Project"], ["research.html", "Research"]];
-  if (D.showWildfireData) pages.push(["wildfires.html", "Wildfire data"]);
-  pages.push(["team.html", "Team"], ["institutions.html", "Partners"], ["publications.html", "Publications"], ["events.html", "Events"], ["news.html", "News"], ["contact.html", "Contact"]);
-  var here = (location.pathname.split("/").pop() || "index.html");
+  var pages = [["./", "Home"], ["project", "Project"], ["research", "Research"]];
+  if (D.showWildfireData) pages.push(["wildfires", "Wildfire data"]);
+  pages.push(["team", "Team"], ["institutions", "Partners"], ["publications", "Publications"], ["events", "Events"], ["news", "News"], ["contact", "Contact"]);
+  var here = (location.pathname.split("/").pop() || "").replace(/\.html$/, "");
+  if (here === "" || here === "index") here = "./";
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); }
   function fmt(d) {
@@ -13,7 +14,7 @@
   function awardLink(a) { return '<a href="https://www.nsf.gov/awardsearch/show-award?AWD_ID=' + esc(a.id) + '">' + esc(a.id) + '</a>'; }
 
   /* header: left rail */
-  var h = '<aside class="rail"><a class="brand" href="index.html">REKINDLE<small>Wildfire hazards and resilient lifelines<br>Funded by the National Science Foundation</small></a>' +
+  var h = '<aside class="rail"><a class="brand" href="./">REKINDLE<small>Wildfire hazards and resilient lifelines<br>Funded by the National Science Foundation</small></a>' +
        '<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>' +
        '<nav class="main" id="nav" aria-label="Main"><ul>';
   pages.forEach(function (p) {
@@ -43,7 +44,7 @@
   /* footer */
   var f = document.getElementById("site-bottom");
   if (f) f.innerHTML = '<footer class="site"><div class="wrap cols"><div><strong>REKINDLE</strong><br>Collaborative Research: FIRE-WUI. Funded by the National Science Foundation, awards ' + list + '.</div>' +
-    '<div>Questions about the project? Use the <a href="contact.html">contact form</a>.</div></div>' +
+    '<div>Questions about the project? Use the <a href="contact">contact form</a>.</div></div>' +
     '<div class="wrap" style="margin-top:1rem;font-size:.85rem;opacity:.8">Any opinions, findings and conclusions expressed on this site are those of the project team and do not necessarily reflect the views of the National Science Foundation.</div></footer>';
 
   /* contact form link */
