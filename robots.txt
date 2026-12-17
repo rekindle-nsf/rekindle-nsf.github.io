@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rekindle-nsf.github.io/sitemap.xml
