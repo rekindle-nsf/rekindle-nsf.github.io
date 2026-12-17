@@ -19,9 +19,9 @@ window.REKINDLE = {
     url: "news.html"
   },
 
-  /* National Science Foundation awards. University at Buffalo is the lead institution and is listed first. */
+  /* National Science Foundation awards. University at Buffalo is listed first. */
   awards: [
-    { inst: "University at Buffalo (lead institution)", id: "2623901", pi: "Sayanti Mukherjee", role: "Principal Investigator (Lead)" },
+    { inst: "University at Buffalo", id: "2623901", pi: "Sayanti Mukherjee", role: "Principal Investigator (Lead)" },
     { inst: "University of California, Berkeley", id: "2623902", pi: "Marta González", role: "Principal Investigator" },
     { inst: "Northeastern University", id: "2623903", pi: "Auroop R. Ganguly", role: "Principal Investigator" },
     { inst: "Pacific Northwest National Laboratory (award held by Battelle Memorial Institute)", id: "2623904", pi: "Andre Coleman", role: "Principal Investigator" }
@@ -91,7 +91,7 @@ window.REKINDLE = {
       email: "goswami.di@northeastern.edu", web: "https://sdslab.io/team/" }
   ],
 
-  /* The four institutions. University at Buffalo is the lead institution and is listed first. */
+  /* The four institutions. University at Buffalo is listed first. */
   partners: [
     { name: "University at Buffalo", url: "https://www.buffalo.edu", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/University_at_Buffalo_logo.svg?width=400" },
     { name: "University of California, Berkeley", url: "https://www.berkeley.edu", logo: "https://commons.wikimedia.org/wiki/Special:FilePath/University_of_California%2C_Berkeley_logo.svg?width=400" },
