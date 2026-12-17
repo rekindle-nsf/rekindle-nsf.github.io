@@ -74,8 +74,8 @@ window.REKINDLE = {
   events: [
     { date: "2026-12-06", title: "SRA 2026 Annual Meeting",
       place: "Atlanta, Georgia",
-      text: "REKINDLE team members from the University at Buffalo and Pacific Northwest National Laboratory attended the Society for Risk Analysis Annual Meeting, held December 6 to 10, 2026.",
-      photos: ["event-sra2026-team-banner.jpg", "event-sra2026-team-banner-2.jpg", "event-sra2026-team-atrium.jpg", "event-sra2026-mukherjee-chatterjee.jpg", "event-sra2026-poster-sarkar.jpg", "event-sra2026-poster-roy.jpg"] }
+      text: "REKINDLE team members from the University at Buffalo and Pacific Northwest National Laboratory attended the Society for Risk Analysis Annual Meeting, held December 6 to 10, 2026. Samrat (Sam) Chatterjee received the 2026 SRA Outstanding Risk Analysis Practitioner Award at the meeting.",
+      photos: ["event-sra2026-team-banner.jpg", "event-sra2026-chatterjee-award.jpg", "event-sra2026-mukherjee-chatterjee.jpg"] }
   ],
 
   /* Students. Photos go in the site folder; set photo to the file name. */

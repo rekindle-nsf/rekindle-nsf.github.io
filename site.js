@@ -94,6 +94,7 @@
     var es = (D.events || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
     ev.innerHTML = es.length ? es.map(function (e) {
       return '<li><div><time>' + fmt(e.date) + '</time>' + (e.place ? '<span class="kind">' + esc(e.place) + '</span>' : '') + '</div><div><h3>' + esc(e.title) + '</h3><p>' + esc(e.text || "") + '</p>' +
+        ((e.talks || []).length ? '<p><b>Talks that acknowledged REKINDLE</b></p><ul class="event-talks">' + e.talks.map(function (t) { return '<li>' + esc(t.title) + (t.presenter ? ' (' + esc(t.presenter) + ')' : '') + '</li>'; }).join("") + '</ul>' : '') +
         ((e.photos || []).length ? '<div class="event-photos">' + e.photos.map(function (ph) { return '<img src="' + esc(ph) + '" alt="' + esc(e.title) + '" loading="lazy">'; }).join("") + '</div>' : '') +
         (e.url ? '<a href="' + esc(e.url) + '">More &rsaquo;</a>' : '') + '</div></li>';
     }).join("") : '<li style="display:block;border:0;padding:0"><div class="empty">Events will be listed here.</div></li>';
